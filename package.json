@@ -1,0 +1,56 @@
+{
+  "name": "genpractical",
+  "publisher": "Jass",
+  "displayName": "GenPractical",
+  "description": "Generate college practicals",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.118.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "files": [
+    "out", 
+    "assets"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:genpractical.docx"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "genpractical.docx",
+        "title": "GenPractical: Generate Practical (DOCX)",
+        "category": "GenPractical"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/pizzip": "^3.0.5",
+    "@types/vscode": "^1.118.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.16.0",
+    "docxtemplater": "^3.68.6",
+    "node-fetch": "^3.3.2",
+    "pizzip": "^3.2.0"
+  }
+}

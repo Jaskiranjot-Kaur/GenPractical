@@ -1,0 +1,13 @@
+# secrets
+src/config.ts
+out/config.js
+
+# build
+out/
+
+# dependencies
+node_modules/
+
+# misc
+*.map
+.env
