@@ -1,71 +1,75 @@
-# genpractical README
+# GenPractical
 
-This is the README for your extension "genpractical". After writing up a brief description, we recommend including the following sections.
+GenPractical is a VS Code extension that helps generate college practical content from your input and code context.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- Adds command: **GenPractical: Generate Practical (DOCX)**
+- Collects practical details:
+  - Subject
+  - Experiment number
+  - Aim/topic
+  - Code context (selected code/full file/manual path in flow)
+  - Output text
+- Generates (via Gemini API):
+  - Theory (optional AI/manual/skip)
+  - Conclusion (optional AI/manual/skip)
+  - Viva questions
+- Opens a generated preview document in VS Code (Markdown preview text document).
 
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+> Note: The current implementation generates and shows a preview document. DOCX file export is planned but not completed yet.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Visual Studio Code `^1.118.0`
+- Node.js and npm (for development)
+- A Gemini API key
 
-## Extension Settings
+## Setup (Developer)
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. Install dependencies:
 
-For example:
+   ```bash
+   npm ci
+   ```
 
-This extension contributes the following settings:
+2. Create `/src/config.ts` (this file is gitignored) and export:
+   - `GEMINI_API_KEY`
+   - `GEMINI_MODEL`
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+   Example shape:
+   ```ts
+   export const GEMINI_API_KEY = "your-api-key";
+   export const GEMINI_MODEL = "your-model-name";
+   ```
+
+3. Compile:
+
+   ```bash
+   npm run compile
+   ```
+
+4. Launch extension host (press `F5` in VS Code).
+
+## Usage
+
+1. Open Command Palette (`Ctrl/Cmd + Shift + P`)
+2. Run: **GenPractical: Generate Practical (DOCX)**
+3. Fill in prompts
+4. Review generated output in the opened preview document
+
+## Available Scripts
+
+- `npm run compile` — TypeScript build
+- `npm run watch` — TypeScript watch mode
+- `npm run lint` — ESLint on `src`
+- `npm test` — Runs pretest (`compile + lint`) and extension tests
 
 ## Known Issues
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- `src/config.ts` is required locally and not committed.
+- DOCX output is not yet wired in runtime flow (preview output is available).
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+See [`CHANGELOG.md`](./CHANGELOG.md).
